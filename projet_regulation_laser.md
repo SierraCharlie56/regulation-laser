@@ -53,6 +53,7 @@ Réguler à **22°C** l'eau d'un bain tampon de 30L qui refroidit le circuit de 
 - [ ] **`secrets.h` à refaire au déploiement** : le système sera installé **sur un autre site** (précisé le 2026-11-25) → nouveau WiFi (SSID + mot de passe) **et** nouveaux identifiants du site web. Le mot de passe web actuel du banc est identique au nom d'utilisateur par défaut : en choisir un solide, il commande le bypass total.
 - [ ] Réception des PCB → montage, test du contacteur de débit sur banc, essais secteur avec lampe en charge.
   - **2026-12-01 : PCB reçus** (automate, alimentation, affichage) **ainsi que les pièces du circuit d'eau du tube laser.** Début du montage des PCB. Avant de souder, appliquer les précautions de montage de la section « Gerber et commande » (vis/écrous nylon près des pistes, perçages du boîtier de l'affichage tracés d'après la carte reçue).
+  - **2026-12-01 : cartes nues inspectées au microscope, aucun défaut de fabrication** (voir « Inspection des cartes nues »). Reste avant soudure : contrôle d'absence de court-circuit au multimètre (VIN–GND, 3,3 V–GND, L/N ↔ basse tension).
 - [ ] **CAO SolidWorks du montage final** (commencée le 2026-12-01) : toutes les pièces du circuit d'eau et la découpe du caisson. À verser dans le dépôt une fois prêtes (dossier `cao/` : fichiers SolidWorks + exports STEP des pièces et DXF/PDF de la découpe).
 - [x] **Changement de carte (2026-09-05)** : ESP32-WROOM-32 DevKit nu + écran OLED SSD1306 I2C 128×64 séparé, remplace la carte à écran ST7789 intégré endommagé. Firmware migré et recompilé (voir section Firmware). Fait : OLED câblé, carte flashée et affichage validé sur le matériel réel le 2026-11-10.
 
@@ -347,8 +348,8 @@ Module relais alimenté en 3,3 V par le régulateur de l'ESP32 (84 mA mesurés).
 
 | Voie | Commande | R_LED (MOC) | MOC | R_G (gâchette) | Triac | Bornier |
 |---|---|---|---|---|---|---|
-| **Compresseur** | D13 | **R5 = 180 Ω** 1 W (PR01) | U1 | **R3 = 330 Ω** 3 W (MOR03) | Q1 | **P3 « COMP »** |
-| **Canne** | D14 | **R4 = 220 Ω** 1/4 W (MFR-25FBF52-220R) | U3 | **R2 = 1 kΩ** 3 W (ROX3) | Q2 | **P2 « CHAUF »** |
+| **Compresseur** | D13 | **R5 = 180 Ω** 1 W (PR01) | U1 | **R3 = 330 Ω** 1 W | Q1 | **P3 « COMP »** |
+| **Canne** | D14 | **R4 = 220 Ω** 1/4 W (MFR-25FBF52-220R) | U3 | **R2 = 1 kΩ** 1 W | Q2 | **P2 « CHAUF »** |
 
 - Montage MOC : broche 6 directement sur MT2, broche 4 → R_G → gâchette (résistance déplacée côté gâchette par rapport à la fiche technique — même boucle série, électriquement équivalent).
 - HLK-10M05 : +VO → VIN-ESP32, −VO → GND ; C1 100 nF + C2 1000 µF en sortie.
@@ -394,6 +395,17 @@ Contrôle des cartes automate et affichage (2026-11-24) :
 - **Automate** : les 2 trous de Ø3,0 mm du bas (y = 55 mm) sont à **0,5 mm d'une piste côté soudure**. Une rondelle ou un écrou M3 (Ø5,5 mm environ) appuierait sur le vernis au-dessus de la piste. → Vis ou rondelles **en nylon**, ou entretoise fine côté soudure, ou tête de vis côté composants.
 - **Affichage** : le trou OLED en haut à droite (x = 52,2 mm) est à **0,6 mm d'une piste côté soudure** (un écrou M2 déborde d'environ 0,85 mm). → Écrou ou rondelle **en nylon**.
 - **Affichage** : les 4 trous de Ø4,4 mm ne forment pas un rectangle exact (67,4 × 33,0 mm d'un côté, 66,8 × 31,5 mm de l'autre). → Tracer les perçages du boîtier **à partir de la carte reçue**.
+
+### Inspection des cartes nues au microscope (2026-12-01)
+
+Dino-Lite, zones à risque des 3 cartes avant soudure. **Aucun défaut de fabrication** : perçages centrés, couronnes complètes, vernis entre toutes les pastilles des JST ZR (aucun pont), pistes continues.
+
+- **Alimentation** : fente sous les MOC nette sur toute la longueur ; trous oblongs BTA16 conformes (**essai à sec OK**) ; entrée secteur (fusible, varistance, HLK) et borniers propres. Le trait blanc qui longe les borniers est le **cadre de sérigraphie des zones 3,3 V / 220 V** ; là où il (et le « W » de « 330Ω1W ») mord une pastille, le fabricant l'a supprimé, le cuivre reste nu.
+- **Alimentation, finition** : pastilles en **cuivre nu** (mauvaise option choisie à la commande ; automate et affichage sont étamés). → Souder sans tarder, nettoyer à l'isopropanol + flux ajouté. **Prochaine commande : vérifier « HASL sans plomb » sur les 3 cartes.**
+- **Automate** : trous du relais côté **DC+/DC−/In** : pistes à ~0,5 mm confirmées, intactes (l'autre paire, côté NC/COM/NO, est à ~3 mm). Carte n° 1 : rayure superficielle du vernis côté soudure près de CN4, cuivre non exposé, absente de la carte n° 2.
+- **Affichage** : trou OLED à ~0,5 mm de la piste d'alimentation de l'OLED confirmé, piste intacte.
+- **Visserie nylon** obligatoire : 2 trous du bas de l'alimentation (zone 220 V), 2 trous du relais côté DC+/DC−/In (automate), trou OLED concerné (affichage).
+- **Résistances de gâchette R2/R3 = 1 W** (confirmé, conforme à la sérigraphie) : les « 3 W » du tableau de la carte alimentation étaient une erreur de recopie, corrigée.
 
 ### Défauts trouvés et corrigés pendant la revue (2026-11-23)
 
