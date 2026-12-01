@@ -52,6 +52,8 @@ Réguler à **22°C** l'eau d'un bain tampon de 30L qui refroidit le circuit de 
 - [ ] **Essais en eau avec relevés manuels** pour valider les plages théoriques (écart bain → départ laser sous charge, tenue du compresseur, blocages intempestifs) : fiche imprimable [fiche_releves_essais_eau.pdf](fiche_releves_essais_eau.pdf) (source HTML à côté), préparée le 2026-11-25.
 - [ ] **`secrets.h` à refaire au déploiement** : le système sera installé **sur un autre site** (précisé le 2026-11-25) → nouveau WiFi (SSID + mot de passe) **et** nouveaux identifiants du site web. Le mot de passe web actuel du banc est identique au nom d'utilisateur par défaut : en choisir un solide, il commande le bypass total.
 - [ ] Réception des PCB → montage, test du contacteur de débit sur banc, essais secteur avec lampe en charge.
+  - **2026-12-01 : PCB reçus** (automate, alimentation, affichage) **ainsi que les pièces du circuit d'eau du tube laser.** Début du montage des PCB. Avant de souder, appliquer les précautions de montage de la section « Gerber et commande » (vis/écrous nylon près des pistes, perçages du boîtier de l'affichage tracés d'après la carte reçue).
+- [ ] **CAO SolidWorks du montage final** (commencée le 2026-12-01) : toutes les pièces du circuit d'eau et la découpe du caisson. À verser dans le dépôt une fois prêtes (dossier `cao/` : fichiers SolidWorks + exports STEP des pièces et DXF/PDF de la découpe).
 - [x] **Changement de carte (2026-09-05)** : ESP32-WROOM-32 DevKit nu + écran OLED SSD1306 I2C 128×64 séparé, remplace la carte à écran ST7789 intégré endommagé. Firmware migré et recompilé (voir section Firmware). Fait : OLED câblé, carte flashée et affichage validé sur le matériel réel le 2026-11-10.
 
 ## Carte ESP32 identifiée
@@ -380,7 +382,7 @@ Avant de commander, vérifier dans la vue du fabricant : fente de 4 mm bien déc
 
 ### Gerber et commande (2026-11-24)
 
-Les fichiers sont à côté du projet EasyEDA, dans `~/Documents/EasyEDA-Pro/projects/` : `Gerber_PCB1_2026-11-24.zip` (automate), `Gerber_PCB-alimentation_2026-11-24.zip`, `Gerber_PCB-affichage_2026-11-24.zip`. Commande passée le 2026-11-24.
+Les fichiers sont versionnés dans ce dépôt sous [`pcb/gerber/`](pcb/gerber/), avec le projet EasyEDA complet ([`pcb/`](pcb/), ajouté le 2026-12-01) ; copie de travail dans `~/Documents/EasyEDA-Pro/projects/` : `Gerber_PCB1_2026-11-24.zip` (automate), `Gerber_PCB-alimentation_2026-11-24.zip`, `Gerber_PCB-affichage_2026-11-24.zip`. Commande passée le 2026-11-24, **cartes reçues le 2026-12-01**.
 
 Contrôle de la carte alimentation : contour fermé de 110 × 80 mm ; fente de 4 × 33 mm sous les MOC3023, dessinée dans le contour (donc découpée) ; 6 trous oblongs BTA16 de 0,8 × 1,2 mm dans le perçage des trous métallisés ; vias de 0,3 mm ; trou de fixation de 4,4 mm non métallisé.
 
