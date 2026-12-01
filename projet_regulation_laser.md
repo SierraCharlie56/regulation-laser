@@ -407,6 +407,19 @@ Dino-Lite, zones à risque des 3 cartes avant soudure. **Aucun défaut de fabric
 - **Visserie nylon** obligatoire : 2 trous du bas de l'alimentation (zone 220 V), 2 trous du relais côté DC+/DC−/In (automate), trou OLED concerné (affichage).
 - **Résistances de gâchette R2/R3 = 1 W** (confirmé, conforme à la sérigraphie) : les « 3 W » du tableau de la carte alimentation étaient une erreur de recopie, corrigée.
 
+### Consignes de montage des composants (2026-12-01)
+
+**Par défaut : composants posés à plat contre la carte** (meilleure tenue mécanique).
+
+- **À plat** : résistances basse puissance (R1, 10 kΩ, R4, 150 Ω de l'affichage, R5 180 Ω qui ne dissipe que quelques dizaines de mW) ; condensateurs céramique 100 nF ; électrolytiques (C2 1000 µF, 10 µF) posés sur leur base, polarité respectée ; JST, borniers, barrettes femelles de l'ESP32, supports des MOC3023 ; fusible et HLK-10M05 enfoncés jusqu'à leurs pieds.
+- **Connecteurs bien d'aplomb** : souder une seule broche, vérifier, corriger en refondant, puis souder les autres.
+- **Surélevés** :
+  - **BTA16 (Q1, Q2)** : **3 à 5 mm de patte** sous le boîtier (contraintes thermiques et mécaniques). Les deux à **la même hauteur** si un dissipateur commun est ajouté un jour pour la canne.
+  - **Varistance 10D471K** : **3 à 5 mm** sous le disque (ou garder le coude des pattes) : en cas de surtension elle chauffe et peut éclater.
+  - **R2, R3 (1 W, côté 220 V)** : **2 à 3 mm**. Pas pour la chaleur (conduction seulement à l'amorçage) mais pour pouvoir nettoyer le flux dessous et ne pas piéger humidité et saleté en zone 230 V.
+- **Hauteurs fixées par le caisson (CAO SolidWorks)** : LED et OLED de l'affichage selon la distance à la façade (définir dans SolidWorks avant de souder, ou souder une patte, présenter la carte dans le caisson, ajuster) ; module relais et carte affichage sur entretoises, **nylon** aux trous signalés à l'inspection.
+- **Ordre de soudure** : du plus bas au plus haut (résistances à plat → supports → connecteurs → condensateurs → borniers → triacs → HLK), pour que la carte reste stable à plat.
+
 ### Défauts trouvés et corrigés pendant la revue (2026-11-23)
 
 D13/D14 inversés entre les deux CN1 ; sortie HLK inversée (+VO sur GND) ; LED de l'affichage montées à l'envers ; pistes secteur 0,25–0,5 mm ; pastilles BTA16 plus petites que le trou ; varistance avant le fusible ; pistes secteur puis GND passant sous les MOC (isolement 3,15–4,76 mm) ; valeurs du schéma ne correspondant plus à la sérigraphie ; R5 liée à une référence fournisseur 1 Ω ; trous BTA16 trop serrés (1,0 × 0,6 puis 0,9 mm rond).
