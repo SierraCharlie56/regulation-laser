@@ -1,0 +1,6 @@
+.claude/
+.vscode/
+
+# Firmware : identifiants et cache de build jamais versionnés
+secrets.h
+.pio/
