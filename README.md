@@ -13,6 +13,7 @@ que si le refroidissement est opérationnel). Carte : ESP32-WROOM-32.
 | [revue_firmware_2026-11-25.md](revue_firmware_2026-11-25.md) | Revue du firmware du 2026-11-25 |
 | [inventaire_composants.md](inventaire_composants.md) | Inventaire des composants |
 | [nomenclature_regulation_laser.html](nomenclature_regulation_laser.html) / [.pdf](nomenclature_regulation_laser.pdf) | Nomenclature |
+| [pcb/](pcb/) | Projet EasyEDA Pro (schémas + 3 PCB) et Gerber commandés le 2026-11-24 |
 | [fiche_releves_essais_eau.html](fiche_releves_essais_eau.html) / [.pdf](fiche_releves_essais_eau.pdf) | Fiche de relevés des essais en eau |
 
 Historique repris du dépôt [oeil-atelier-mcp](https://github.com/SierraCharlie56/oeil-atelier-mcp), où le projet a démarré.
