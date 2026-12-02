@@ -408,6 +408,28 @@ Dino-Lite, zones à risque des 3 cartes avant soudure. **Aucun défaut de fabric
 - **Visserie nylon** obligatoire : 2 trous du bas de l'alimentation (zone 220 V), 2 trous du relais côté DC+/DC−/In (automate), trou OLED concerné (affichage).
 - **Résistances de gâchette R2/R3 = 1 W** (confirmé, conforme à la sérigraphie) : les « 3 W » du tableau de la carte alimentation étaient une erreur de recopie, corrigée.
 
+### Visserie de fixation des cartes (2026-12-02)
+
+| Carte | Trou | Visserie | Raison |
+|---|---|---|---|
+| **Alimentation** | 2 trous du **bas** (zone 220 V) | **Nylon** | Côté secteur |
+| **Alimentation** | trou de coin **près de P1** | **Vis M3 nylon à tête cylindrique (Ø5,5) côté composants, entretoise nylon côté soudure, pas de rondelle côté composants** | Le corps de P1 s'arrête à ~1 mm du trou (vu au microscope) : une tête ou entretoise M4 (Ø7–8) ou une rondelle M3 (Ø7) touche le bornier. Le trou de 4,4 mm laisse du jeu à la M3 : sans importance, les 3 autres coins positionnent la carte. |
+| **Alimentation** | 2 trous du **haut** (zone 3,3 V) | Métal possible | — (M3 nylon partout possible pour uniformiser) |
+| **Automate** | 2 trous du module relais côté **DC+/DC−/In** | **Nylon** (vis + écrou ou entretoise) | Pistes à ~0,5 mm côté soudure |
+| **Automate** | 2 trous du relais côté NC/COM/NO, 4 coins | Métal possible | Pistes à ≥ 3 mm |
+| **Affichage** | trou OLED proche de la piste d'alimentation OLED | **Écrou ou rondelle nylon** (ou entretoise plastique vissée côté composants) | Piste à ~0,5 mm côté soudure |
+| **Affichage** | 4 trous Ø4,4 | — | Pas un rectangle exact : percer le boîtier **d'après la carte reçue** |
+
+### Phase / neutre non garantis (2026-12-02)
+
+Avec prise, rallonge et multiprise, **on ne sait pas de quel côté arrive la phase** (fiche française réversible). Conséquences et règles :
+- **Fonctionnement** : indifférent, la carte marche dans les deux sens.
+- **Fusible F1** : prévu sur L. Si la phase arrive sur N, il reste efficace contre un court-circuit L–N (le courant traverse les deux conducteurs), mais pas contre un défaut phase → terre en aval ; c'est le **différentiel 30 mA** qui couvre ce cas. Et fusible fondu ≠ carte hors tension.
+- **Triacs** : selon le sens de la prise, ils commutent le neutre ou la phase → une charge à l'arrêt peut rester sous tension.
+- **Règle** : **tout le côté 230 V est considéré sous tension dès que la fiche est branchée**, quelle que soit l'orientation ; on **débranche la fiche** avant toute intervention (pas seulement la commande).
+- **Banc d'essai** : le sens n'a pas d'importance pour les mesures, tant qu'on ne touche que la basse tension (C2), carte sur surface isolante, derrière le différentiel 30 mA (ampoule 40–60 W en série possible pour la première mise sous tension).
+- **Installation finale (recommandé)** : **interrupteur ou disjoncteur bipolaire (phase + neutre)** en entrée de coffret, qui coupe les deux conducteurs quel que soit le sens de la prise ; idéalement liaison fixe plutôt que prise/rallonge/multiprise. Repérer la phase au **détecteur de tension sans contact (VAT)** si besoin, mais ne jamais compter sur ce repérage avec une prise.
+
 ### Consignes de montage des composants (2026-12-01)
 
 **Par défaut : composants posés à plat contre la carte** (meilleure tenue mécanique).
