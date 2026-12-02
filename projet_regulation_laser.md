@@ -13,7 +13,7 @@ Réguler à **22°C** l'eau d'un bain tampon de 30L qui refroidit le circuit de 
 - **Bac 30L** avec deux serpentins distincts :
   - Serpentin 1 : circuit du compresseur/chiller (refroidissement du bain)
   - Serpentin 2 : circuit de retour d'eau du tube laser (chauffe le bain, à refroidir)
-- **Canne chauffante** dans le bac, pour compenser en hiver si la température descend sous la consigne.
+- **Canne chauffante** dans le bac, pour compenser en hiver si la température descend sous la consigne : **thermoplongeur MEZIERES REC500, 500 W** (choisi le 2026-12-02), avec **pompe de brassage Maxi-Jet MJ 250** toujours en marche — voir « Chauffage et brassage du bain ».
 - **ESP32-WROOM-32** pilote compresseur ET canne chauffante en tout-ou-rien via optocoupleurs **MOC3023** + triacs **BTA16-600BW** (voir [inventaire_composants.md](inventaire_composants.md)).
 - **Alimentation de l'ESP32** : module secteur AC-DC **Hi-Link HLK-10M05** (230V AC → 5V DC, 2A, 10W) dans le coffret, protégé par fusible + varistance, pas de bloc USB externe (voir section dédiée ; décidé 2026-09-07 avec un HLK-PM01, passé au 10M05 le 2026-11-11).
 - **2× sondes DS18B20** (reçues, testées sur banc le 2026-11-10) — usage prévu : une dans le bain (régulation), une sur le retour laser (surveillance delta de température / détection anomalie de circulation).
@@ -54,6 +54,7 @@ Réguler à **22°C** l'eau d'un bain tampon de 30L qui refroidit le circuit de 
 - [ ] Réception des PCB → montage, test du contacteur de débit sur banc, essais secteur avec lampe en charge.
   - **2026-12-01 : PCB reçus** (automate, alimentation, affichage) **ainsi que les pièces du circuit d'eau du tube laser.** Début du montage des PCB. Avant de souder, appliquer les précautions de montage de la section « Gerber et commande » (vis/écrous nylon près des pistes, perçages du boîtier de l'affichage tracés d'après la carte reçue).
   - **2026-12-01 : cartes nues inspectées au microscope, aucun défaut de fabrication** (voir « Inspection des cartes nues »). Reste avant soudure : contrôle d'absence de court-circuit au multimètre (VIN–GND, 3,3 V–GND, L/N ↔ basse tension).
+- [ ] **Chauffage et brassage (décidé le 2026-12-02)** : acheter le thermoplongeur REC500 (500 W) et un thermostat bilame NF 40 °C (KSD301, 250 V 10 A) ; retailler le dissipateur 40 × 40 × 11 mm commun aux BTA16 ; relever débit/puissance sur la plaque de la Maxi-Jet MJ 250 ; vérifier si le câble du REC500 a une terre. Détails : section « Chauffage et brassage du bain ».
 - [ ] **CAO SolidWorks du montage final** (commencée le 2026-12-01) : toutes les pièces du circuit d'eau et la découpe du caisson. À verser dans le dépôt une fois prêtes (dossier `cao/` : fichiers SolidWorks + exports STEP des pièces et DXF/PDF de la découpe).
 - [x] **Changement de carte (2026-09-05)** : ESP32-WROOM-32 DevKit nu + écran OLED SSD1306 I2C 128×64 séparé, remplace la carte à écran ST7789 intégré endommagé. Firmware migré et recompilé (voir section Firmware). Fait : OLED câblé, carte flashée et affichage validé sur le matériel réel le 2026-11-10.
 
@@ -363,7 +364,7 @@ Module relais alimenté en 3,3 V par le régulateur de l'ESP32 (84 mA mesurés).
 - **BTA16** (pattes mesurées 0,9 × 0,5 mm) : trous **oblongs 1,2 × 0,8 mm**, grand côté dans le sens de l'entraxe ; pastilles 1,8 × 2,0 mm (0,3 mm de cuivre mini, 0,74 mm entre pastilles).
 - **Fente de 4 mm sous les MOC3023** (x 66,5–70,5 mm, y 35–68 mm), ~0,9 mm des pastilles des supports, aucune piste ne la traverse.
 - **Isolement 230 V / BT : 5,82 mm mini** = limite du boîtier MOC3023 (broche 6 ↔ broche 1), rallongé par la fente. La DRC (règle 6 mm entre classes) le signale : accepté (voir « DRC EasyEDA »).
-- Pas de dissipateur sur les BTA16 : OK pour le compresseur (1,4 A) ; à prévoir si la canne dépasse ~500 W (languette isolée → dissipateur commun possible).
+- **Dissipateur commun aux deux BTA16 (corrigé le 2026-12-02)** : sans dissipateur, le BTA16 du compresseur (≈ 1,1 W) monterait à ≈ 105 °C dans un caisson à 40 °C (TO-220 seul ≈ 60 °C/W) : trop peu de marge. Retenu : dissipateur alu de récupération **40 × 40 × 11 mm** (≈ 12–15 °C/W estimé), commun à Q1 et Q2 (entraxe ≈ 21 mm), pâte thermique, sans isolant (languettes isolées). Voir « Chauffage et brassage du bain ».
 
 ### DRC EasyEDA (validée le 2026-11-24)
 
@@ -424,6 +425,58 @@ Dino-Lite, zones à risque des 3 cartes avant soudure. **Aucun défaut de fabric
 
 D13/D14 inversés entre les deux CN1 ; sortie HLK inversée (+VO sur GND) ; LED de l'affichage montées à l'envers ; pistes secteur 0,25–0,5 mm ; pastilles BTA16 plus petites que le trou ; varistance avant le fusible ; pistes secteur puis GND passant sous les MOC (isolement 3,15–4,76 mm) ; valeurs du schéma ne correspondant plus à la sérigraphie ; R5 liée à une référence fournisseur 1 Ω ; trous BTA16 trop serrés (1,0 × 0,6 puis 0,9 mm rond).
 
+## Chauffage et brassage du bain (décidé le 2026-12-02)
+
+### Le bac
+
+Ancien **refroidisseur de lait à immersion** (années 1960-80) : cuve en **résine/plastique** bleu ciel, serpentin de cuivre du compresseur plaqué contre les parois, groupe frigorifique dessous. Le centre (place des bidons de lait) est libre. Anciennes sondes et tube de thermostat d'origine : non utilisés.
+
+### Puissance de chauffe
+
+Besoin : réchauffer 30 L de 11 à 21 °C le matin en hiver, puis relances ponctuelles. Énergie : 30 kg × 4,18 kJ/(kg·°C) × 10 °C ≈ **1,25 MJ ≈ 350 Wh**, plus ≈ 20–40 W de pertes (bac non isolé, estimation).
+
+| Canne | Chauffe 11 → 21 °C | Dissipation BTA16 |
+|---|---|---|
+| 300 W | ≈ 1 h 15 | ≈ 1,0 W |
+| **500 W (retenu)** | **≈ 45 min** | ≈ 1,8 W |
+| 1000 W | ≈ 22 min | ≈ 3,8 W |
+
+Dissipation triac : P ≈ 0,85 V × 0,9 × I_rms + 0,025 Ω × I_rms² (fiche BTA16). Isoler le bac (XPS 2–3 cm + couvercle) diviserait les pertes par 3–4 (option).
+
+### Choix de la canne : MEZIERES REC500 (500 W)
+
+Thermoplongeur de bord de cuve, spirale chromée Ø45 mm, partie plongeante 170 mm, **fusible thermique** (fond à sec, irréparable), **pas de thermostat**, pas d'indice IP annoncé. Prévu à l'origine pour un usage ponctuel en seau → précautions d'installation permanente :
+
+- **Suspendu au centre du bac par une barre en travers** (pas le crochet de seau) : la spirale ne touche **ni le serpentin, ni le fond, ni la résine**.
+- **Niveau d'eau entre les repères** de la canne → repère de niveau sur la paroi, appoint régulier (sinon le fusible fond).
+- **Poignée et câble au sec**, boucle d'égouttage, différentiel 30 mA.
+- **Terre** : si le câble a un conducteur de terre, le relier à la terre de l'installation (P2 n'a que 2 bornes).
+- Écarté : **Aquaplante Basic T-500W** (titane, IPX8, prévu pour régulateur externe) — sa notice impose une **cuve en verre**, jamais en plastique.
+
+### Thermostat bilame de sécurité (obligatoire)
+
+Un triac défaillant reste en général **en court-circuit** : l'ESP32 ne peut plus couper la canne (la sécurité bain > 26 °C bloque le laser, pas la chauffe). 500 W en continu : ≈ +1 °C / 4 min, ébullition en 5–6 h. → **Bilame NF 40 °C (KSD301, 250 V 10 A) en série avec la canne**, plaqué contre la paroi sous l'eau (gaine étanche ou collé), indépendant de l'électronique.
+
+### Brassage : pompe Maxi-Jet MJ 250
+
+Le REC500 ne chauffe que les 17 cm supérieurs : sans brassage, l'eau se stratifie (surface chaude, fond froid, sonde à mi-hauteur qui lit froid → chauffe trop longue, régulation qui oscille). → **Pompe Maxi-Jet MJ 250** (débit/puissance à relever sur la plaque, ≈ 250 L/h attendu, soit ≈ 8 renouvellements/h) :
+- au fond du bac, sortie vers le haut ou vers la canne ;
+- **toujours en marche** dès que le système est sous tension (230 V permanent, pas de triac), même différentiel 30 mA ;
+- améliore aussi l'échange avec les deux serpentins (froid compresseur et retour laser).
+
+### Sonde du bain
+
+DS18B20 « bain » **à mi-hauteur, du côté opposé à la canne**, jamais contre la spirale.
+
+### Dissipateur des triacs
+
+Dissipateur alu de récupération **40 × 40 × 11 mm** (≈ 12–15 °C/W estimé), **commun à Q1 et Q2** (entraxe ≈ 21 mm ; ≈ 3 mm de marge côté HLK-10M05, à vérifier à sec). Bilan à 40 °C ambiant : 1,1 W (compresseur) + 1,8 W (canne) → dissipateur ≈ 80 °C, jonction canne ≈ 85 °C au pire (les deux en marche, cas évité par la régulation). Montage :
+- perçage 3,2 mm ou taraudage M3 face au trou de chaque TO-220, **pâte thermique**, pas d'isolant (languettes isolées) ;
+- triacs soudés **à la même hauteur** ; **ébavurer** soigneusement (copeau d'alu = court-circuit en zone 220 V) ;
+- **soutenir** le dissipateur (≈ 20 g sur les pattes, vibrations du compresseur) : entretoise ou cale ;
+- **ailettes verticales** une fois la carte dans le caisson (à prévoir dans la CAO) ;
+- ne toucher aucune pastille ni patte 230 V.
+
 ## Specs compresseur mesurées (2026-09-02)
 
 | | Valeur mesurée | Marge vs BTA16-600BW (16A) |
@@ -431,7 +484,7 @@ D13/D14 inversés entre les deux CN1 ; sortie HLK inversée (+VO sur GND) ; LED 
 | Courant de démarrage (pointe) | ~7A | ×2,3 |
 | Courant en fonctionnement | 1,4A | ×11 |
 
-**Conclusion :** BTA16-600BW largement dimensionné, pas de changement de triac nécessaire. Suffixe **BW** = version snubberless (haute tolérance au dv/dt de commutation) → pas de réseau RC snubber requis pour cette charge inductive. Dissipateur thermique non indispensable vu le courant continu de 1,4A (marge de sécurité possible si disponible).
+**Conclusion :** BTA16-600BW largement dimensionné, pas de changement de triac nécessaire. Suffixe **BW** = version snubberless (haute tolérance au dv/dt de commutation) → pas de réseau RC snubber requis pour cette charge inductive. ~~Dissipateur thermique non indispensable~~ → **corrigé le 2026-12-02 : dissipateur retenu** (≈ 105 °C de jonction sans dissipateur en caisson fermé, voir section PCB et « Chauffage et brassage du bain »).
 
 ## Points de conception validés
 
