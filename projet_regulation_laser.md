@@ -408,6 +408,17 @@ Dino-Lite, zones à risque des 3 cartes avant soudure. **Aucun défaut de fabric
 - **Visserie nylon** obligatoire : 2 trous du bas de l'alimentation (zone 220 V), 2 trous du relais côté DC+/DC−/In (automate), trou OLED concerné (affichage).
 - **Résistances de gâchette R2/R3 = 1 W** (confirmé, conforme à la sérigraphie) : les « 3 W » du tableau de la carte alimentation étaient une erreur de recopie, corrigée.
 
+### ⚠️ Sérigraphie fusible / varistance inversée sur la carte alimentation v1.0 (2026-12-02)
+
+Les **textes de valeur** placés à côté des deux composants d'entrée sont **intervertis** (le cuivre, lui, est juste) :
+
+| Emplacement | Doit recevoir | Liaisons | Texte sérigraphié |
+|---|---|---|---|
+| **U4** (2 pastilles rapprochées, pas 5,08 mm) | **fusible Littelfuse 392 1 A** | en **série** : L de P1 (`$1N2032`) → entrée HLK (`$1N2034`) | « 10D471K » ✗ |
+| **R1** (dessin de varistance) | **varistance 10D471K** | en **parallèle** : L après fusible (`$1N2034`) ↔ N (`$1N2026`) | « 3921A » ✗ |
+
+Constaté à la première mise sous tension : en suivant les textes, la varistance s'est retrouvée en série (aucune tension au HLK) et le fusible entre L et N. Aucun courant n'a circulé, composants réutilisés. **Corrigé le jour même** (dessoudés, remontés à la bonne place, fusible 0 Ω). Repère fiable sur la carte : le **dessin de varistance** sur R1. La vérification du 2026-11-23 portait sur la netlist (pastilles), pas sur les textes libres : à ajouter à la liste de contrôle des prochaines cartes. **Pour une v1.1 : intervertir les deux textes.**
+
 ### Visserie de fixation des cartes (2026-12-02)
 
 | Carte | Trou | Visserie | Raison |
