@@ -432,7 +432,11 @@ Sur la feuille alimentation du schéma EasyEDA, les deux **textes libres** « CA
 | Firmware `config.h` | `PIN_COMPRESSOR 13` ✅ | `PIN_HEATER 14` ✅ |
 | Texte libre du schéma | « CANNE CHAUFFANTE » ✗ | « COMPRESSEUR » ✗ |
 
-Confirmé à l'ohmmètre et à l'ampoule le 2026-12-03. Rien à changer sur la carte. **Pour une v1.1 : intervertir les deux textes du schéma** (avec l'inversion fusible/varistance ci-dessus). Comme pour la sérigraphie, les textes libres ne sont pas couverts par une vérification de netlist.
+Confirmé à l'ohmmètre et à l'ampoule le 2026-12-03. Rien à changer sur la carte. **✅ Corrigé dans le schéma EasyEDA le 2026-12-03** (textes intervertis par l'auteur). Comme pour la sérigraphie, les textes libres ne sont pas couverts par une vérification de netlist.
+
+### ⚠️ Sérigraphie « 3.3V » fausse sur la zone basse tension de la carte alimentation v1.0 (2026-12-03)
+
+La carte alimentation porte « 220V » sur la zone secteur (juste) et **« 3.3V » sur la zone basse tension, ce qui est faux** : cette zone est en **5 V** (sortie du HLK-10M05, net `VIN-ESP32`, 5,103 V mesurés sur C2). Aucun 3,3 V n'existe sur cette carte (le 3,3 V est produit par le régulateur de l'ESP32 sur la carte automate). Sans conséquence électrique, mais trompeur lors des mesures. **Pour une v1.1 : remplacer le texte « 3.3V » par « 5V ».**
 
 ### Visserie de fixation des cartes (2026-12-02)
 
