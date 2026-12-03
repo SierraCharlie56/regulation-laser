@@ -55,6 +55,7 @@ Réguler à **22°C** l'eau d'un bain tampon de 30L qui refroidit le circuit de 
   - **2026-12-01 : PCB reçus** (automate, alimentation, affichage) **ainsi que les pièces du circuit d'eau du tube laser.** Début du montage des PCB. Avant de souder, appliquer les précautions de montage de la section « Gerber et commande » (vis/écrous nylon près des pistes, perçages du boîtier de l'affichage tracés d'après la carte reçue).
   - **2026-12-01 : cartes nues inspectées au microscope, aucun défaut de fabrication** (voir « Inspection des cartes nues »). Reste avant soudure : contrôle d'absence de court-circuit au multimètre (VIN–GND, 3,3 V–GND, L/N ↔ basse tension).
   - **2026-12-02 : carte alimentation soudée** (sauf CN1, connecteurs S6B-ZR pas encore reçus) et contrôlée au microscope (soudures des BTA16 et des pastilles broche 1 des MOC reprises au flux). Inversion fusible/varistance due à la sérigraphie corrigée (voir section PCB). Contrôles hors tension OK (fusible 0 Ω, pas de court-circuit L–N ni VIN–GND, isolement 230 V ↔ BT : OL partout). **Première mise sous tension, MOC retirés : 5,103 V sur C2.** Prochaine étape : test des voies triac avec une ampoule en charge sur P3 puis P2, commande provisoire par le 5 V de la carte injecté sur CN1 broche 3 (D13) / 4 (D14).
+  - **2026-12-03 : voies triac validées à l'ampoule** (MOC remis, commande provisoire par un fil 5 V (CN1 broche 1) → broche 3 ou 4). **D13 allume COMP (P3), D14 allume CHAUF (P2)**, comme prévu par la netlist, la sérigraphie du PCB et `config.h` ; chaîne D13 → R5 180 Ω → MOC U1 → R3 330 Ω 1 W → BTA16 Q1 → COMP vérifiée à l'ohmmètre. Pleine luminosité sur les deux voies. Fil retiré : ampoule **totalement éteinte** sur les deux voies (pas de fuite snubber, pas de conduction parasite). Échauffement du BTA16 après 1 min (thermomètre IR Bosch PTD1) : **26,4 °C contre 25,4 °C à l'arrêt** (+1 °C, charge ampoule ~0,3 A). Erreur d'annotation trouvée sur le schéma (voir section PCB). **Carte alimentation validée**, sauf CN1 (attente des S6B-ZR).
 - [ ] **Chauffage et brassage (décidé le 2026-12-02)** : acheter le thermoplongeur REC500 (500 W) et un thermostat bilame NF 40 °C (KSD301, 250 V 10 A) ; retailler le dissipateur 40 × 40 × 11 mm commun aux BTA16 ; relever débit/puissance sur la plaque de la Maxi-Jet MJ 250 ; vérifier si le câble du REC500 a une terre. Détails : section « Chauffage et brassage du bain ».
 - [ ] **CAO SolidWorks du montage final** (commencée le 2026-12-01) : toutes les pièces du circuit d'eau et la découpe du caisson. À verser dans le dépôt une fois prêtes (dossier `cao/` : fichiers SolidWorks + exports STEP des pièces et DXF/PDF de la découpe).
 - [x] **Changement de carte (2026-09-05)** : ESP32-WROOM-32 DevKit nu + écran OLED SSD1306 I2C 128×64 séparé, remplace la carte à écran ST7789 intégré endommagé. Firmware migré et recompilé (voir section Firmware). Fait : OLED câblé, carte flashée et affichage validé sur le matériel réel le 2026-11-10.
@@ -419,6 +420,19 @@ Les **textes de valeur** placés à côté des deux composants d'entrée sont **
 | **R1** (dessin de varistance) | **varistance 10D471K** | en **parallèle** : L après fusible (`$1N2034`) ↔ N (`$1N2026`) | « 3921A » ✗ |
 
 Constaté à la première mise sous tension : en suivant les textes, la varistance s'est retrouvée en série (aucune tension au HLK) et le fusible entre L et N. Aucun courant n'a circulé, composants réutilisés. **Corrigé le jour même** (dessoudés, remontés à la bonne place, fusible 0 Ω). Repère fiable sur la carte : le **dessin de varistance** sur R1. La vérification du 2026-11-23 portait sur la netlist (pastilles), pas sur les textes libres : à ajouter à la liste de contrôle des prochaines cartes. **Pour une v1.1 : intervertir les deux textes.**
+
+### ⚠️ Annotations COMPRESSEUR / CANNE CHAUFFANTE inversées sur le schéma (2026-12-03)
+
+Sur la feuille alimentation du schéma EasyEDA, les deux **textes libres** « CANNE CHAUFFANTE » et « COMPRESSEUR » sont posés à côté du **mauvais bornier** : le schéma semble dire que D13 va au chauffage. C'est faux, seules les annotations sont en cause :
+
+| | Voie D13 | Voie D14 |
+|---|---|---|
+| Netlist | R5 → U1 → R3 → Q1 → **P3** | R4 → U3 → R2 → Q2 → **P2** |
+| Sérigraphie PCB | P3 = « COMP » ✅ | P2 = « CHAUF » ✅ |
+| Firmware `config.h` | `PIN_COMPRESSOR 13` ✅ | `PIN_HEATER 14` ✅ |
+| Texte libre du schéma | « CANNE CHAUFFANTE » ✗ | « COMPRESSEUR » ✗ |
+
+Confirmé à l'ohmmètre et à l'ampoule le 2026-12-03. Rien à changer sur la carte. **Pour une v1.1 : intervertir les deux textes du schéma** (avec l'inversion fusible/varistance ci-dessus). Comme pour la sérigraphie, les textes libres ne sont pas couverts par une vérification de netlist.
 
 ### Visserie de fixation des cartes (2026-12-02)
 
